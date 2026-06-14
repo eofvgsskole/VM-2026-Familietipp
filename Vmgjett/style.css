@@ -1,0 +1,328 @@
+/* =============================================
+   DIN DESIGNSTIL – RENT OG SENTRERT UTEN LINJER
+   ============================================= */
+:root {
+    --bakgrunn:      #fff5f5; 
+    --flate-hvit:    #ffffff;
+    --tekst-mork:    #000000; 
+    --tekst-brod:    #333333; 
+    --tekst-dempet:  #555566;
+    
+    --rod-hoved:     #d32f2f; 
+    --rod-mork:      #b71c1c;
+    --rod-lys:       #ffebee;
+    --rod-subtil:    rgba(221, 29, 29, 0.08);
+    
+    --kant-lys:      #f5e6e6;
+    --radius-boks:   8px;
+    --radius-knapp:  4px;
+    --font-hoved:    sans-serif;
+    
+    --skygg-signatur: 0 4px 12px rgba(221, 29, 29, 0.12), 0 1px 3px rgba(221, 29, 29, 0.06);
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: var(--font-hoved);
+    background-color: var(--bakgrunn);
+    color: var(--tekst-brod);
+    padding: 24px 16px;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Fjerner gamle robottegn (- og =) fullstendig fra alle elementer */
+.hendelse-boks h3::after,
+.campaign-grid kamp-grid::after,
+.kamp-lag::after,
+h2::after,
+h3::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* =============================================
+   SIDE-SYSTEM & SPREDNING
+   ============================================= */
+.side { display: none; min-height: 100vh; }
+.side.aktiv { display: block; animation: sideIn 0.25s ease-out; }
+
+@keyframes sideIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#side-1 {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    margin-top: 80px;
+}
+#side-1.aktiv { display: flex; }
+
+.side-innhold { max-width: 1000px; margin: 0 auto; padding-bottom: 60px; }
+
+/* =============================================
+   SENTRERING AV FASENE
+   ============================================= */
+.side-innhold h2, 
+.finale-header h2 {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--tekst-mork);
+    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+.side-ingress, 
+.finale-header .side-ingress {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 600px; 
+    margin-bottom: 32px; 
+}
+
+.finale-header {
+    text-align: center;
+    width: 100%;
+}
+
+/* =============================================
+   FORSIDE
+   ============================================= */
+.aapning-innhold { text-align: center; max-width: 480px; width: 100%; }
+.eyebrow { font-size: 0.85rem; font-weight: bold; color: var(--rod-hoved); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+h1 {
+    color: var(--tekst-mork);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+.highlight { color: var(--rod-hoved); display: block; margin-top: 4px; }
+.ingress { color: var(--tekst-dempet); margin-bottom: 36px; font-size: 1.05rem; line-height: 1.5; }
+
+.namn-felt-wrapper { display: flex; flex-direction: column; gap: 16px; align-items: center; width: 100%; }
+.namn-felt-wrapper input[type="text"] {
+    padding: 14px;
+    width: 100%;
+    max-width: 300px;
+    border: 2px solid var(--rod-hoved);
+    border-radius: var(--radius-knapp);
+    outline: none;
+    font-size: 1.05rem;
+    text-align: center;
+    font-weight: bold;
+    background: var(--flate-hvit);
+    transition: box-shadow 0.2s;
+}
+.namn-felt-wrapper input[type="text"]:focus {
+    box-shadow: 0 0 0 3px var(--rod-lys);
+}
+
+/* =============================================
+   DINE KNAPPER
+   ============================================= */
+button, .btn-hoved {
+    padding: 12px 24px;
+    background-color: var(--rod-hoved); 
+    color: white;
+    border: none;
+    border-radius: var(--radius-knapp);
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.15s, transform 0.1s;
+}
+button:hover, .btn-hoved:hover {
+    background-color: var(--rod-mork); 
+}
+button:active, .btn-hoved:active {
+    transform: scale(0.98);
+}
+
+.btn-tilbake {
+    padding: 8px 16px; background: var(--flate-hvit); border: 2px solid var(--kant-lys);
+    color: var(--tekst-brod); border-radius: var(--radius-knapp); font-weight: bold; text-transform: none; letter-spacing: 0;
+}
+.btn-tilbake:hover { border-color: var(--rod-hoved); color: var(--rod-hoved); background: var(--flate-hvit); }
+
+.btn-send {
+    width: 100%; padding: 16px; font-size: 1.1rem; letter-spacing: 1px; margin-top: 10px;
+}
+
+.side-topp { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; border-bottom: 2px solid var(--rod-lys); padding-bottom: 16px; }
+.steg-tekst { font-size: 0.85rem; font-weight: bold; color: var(--rod-hoved); text-transform: uppercase; letter-spacing: 1px; }
+
+/* =============================================
+   GRUPPESPILL RUTER
+   ============================================= */
+#grupper-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 24px; 
+    margin-bottom: 36px;
+}
+.gruppe-boks { 
+    background: var(--flate-hvit); 
+    padding: 20px; 
+    border-radius: var(--radius-boks); 
+    box-shadow: var(--skygg-signatur);
+    border-top: 5px solid var(--flate-hvit); 
+}
+.gruppe-tittel { font-size: 1.15rem; color: var(--tekst-mork); text-transform: uppercase; margin-bottom: 16px; letter-spacing: 0.5px; font-weight: 800; text-align: center; }
+
+.lag-liste { display: flex; flex-direction: column; gap: 8px; }
+.lag-rad {
+    background: var(--bakgrunn); border: 1px solid var(--kant-lys); border-radius: 6px;
+    padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.15s;
+}
+.lag-rad:hover { background: #ffebeb; }
+
+/* Gjort kantfargene nøytrale/lik bakgrunnen slik at de røde stripene forsvinner helt */
+.lag-rad:first-child { border-left: 3px solid var(--bakgrunn); }
+.lag-rad:nth-child(2) { border-left: 3px solid var(--bakgrunn); }
+
+.lag-navn-tekst { display: flex; align-items: center; gap: 10px; font-weight: bold; color: var(--tekst-mork); font-size: 0.95rem; }
+.pil-gruppe { display: flex; gap: 4px; }
+.piltast {
+    padding: 4px 8px; font-size: 0.75rem; background: var(--flate-hvit); border: 1px solid var(--kant-lys); color: var(--rod-hoved);
+}
+.piltast:hover { background: var(--rod-hoved); color: white; border-color: var(--rod-hoved); }
+
+/* =============================================
+   BESTE TREERE
+   ============================================= */
+#treer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.treer-boks {
+    background: var(--flate-hvit); border: 2px solid var(--kant-lys); border-radius: var(--radius-boks);
+    padding: 16px 12px; text-align: center; cursor: pointer; box-shadow: var(--skygg-signatur);
+    transition: transform 0.15s, border-color 0.15s;
+}
+.treer-boks:hover { transform: translateY(-2px); border-color: var(--rod-hoved); }
+.treer-boks.valgt { border-color: var(--rod-hoved); background: var(--rod-lys); color: var(--rod-mork); font-weight: bold; }
+.treer-teller { font-weight: bold; color: var(--rod-hoved); margin-top: 20px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; text-align: center; display: block; width: 100%; }
+
+/* =============================================
+   SLUTTSPILLKORT
+   ============================================= */
+.campaign-grid, .kamp-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 24px; 
+    justify-content: center;
+    align-items: center;
+}
+.finale-kamp-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+
+.kamp-boks {
+    background: var(--flate-hvit); 
+    border-radius: var(--radius-boks); 
+    box-shadow: var(--skygg-signatur);
+    display: flex; 
+    flex-direction: row; 
+    overflow: hidden; 
+    border: 1px solid var(--kant-lys);
+    min-height: 80px; 
+}
+
+.kamp-lag {
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 6px; 
+    width: 50%; 
+    padding: 10px 8px; 
+    background: transparent;
+    border: none; 
+    cursor: pointer; 
+    font-family: var(--font-hoved);
+    font-size: 0.95rem; 
+    color: var(--tekst-mork); 
+    font-weight: bold; 
+    text-align: center;
+    line-height: 1.2;
+    transition: background 0.15s, color 0.15s;
+    word-break: break-word; 
+}
+
+.kamp-lag:first-child { 
+    border-right: 1px solid var(--kant-lys); 
+}
+.kamp-lag:hover { background: var(--bakgrunn); }
+
+.kamp-flagg { 
+    font-size: 1.3rem; 
+    line-height: 1;
+}
+.kamp-vs { display: none; }
+
+.kamp-lag.vinner { 
+    background: var(--rod-lys) !important; 
+    color: var(--rod-mork); 
+}
+.kamp-lag.tapt { opacity: 0.25; }
+
+/* =============================================
+   FINALE & VINNERVISNING
+   ============================================= */
+.vinner-display {
+    text-align: center; margin-top: 40px; padding: 32px 20px; background: var(--flate-hvit);
+    border: 3px solid var(--rod-hoved); border-radius: var(--radius-boks); box-shadow: 0 4px 20px rgba(221, 29, 29, 0.25);
+    animation: vinnerPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes vinnerPop {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+.vinner-label { font-size: 0.9rem; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: var(--rod-hoved); margin-bottom: 8px; }
+.vinner-navn { font-size: 2.4rem; font-weight: 900; color: var(--tekst-mork); text-transform: uppercase; letter-spacing: 0.5px; }
+.side-botn { margin-top: 40px; display: flex; justify-content: flex-end; }
+
+/* =============================================
+   RESPONSIV
+   ============================================= */
+@media (max-width: 850px) {
+    #grupper-grid, .kamp-grid { 
+        grid-template-columns: repeat(2, 1fr) !important; 
+    }
+}
+
+@media (max-width: 600px) {
+    #grupper-grid, .kamp-grid { 
+        grid-template-columns: 1fr !important; 
+        gap: 16px;
+    }
+    #treer-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    body {
+        padding: 16px 12px;
+    }
+    .side-topp {
+        margin-bottom: 24px;
+        padding-bottom: 12px;
+    }
+    .kamp-lag {
+        font-size: 0.85rem; 
+        padding: 8px 4px;
+        gap: 4px;
+    }
+    .kamp-flagg {
+        font-size: 1.1rem;
+    }
+}

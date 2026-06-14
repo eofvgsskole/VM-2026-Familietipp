@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VM 2026 – Familietipp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="side aktiv" id="side-1">
+        <div class="aapning-wrapper">
+            <div class="aapning-innhold">
+                <p class="eyebrow">FOTBALL-VM 2026</p>
+                <h1>Familiens<br><span class="highlight">Gjettelek</span></h1>
+                <p class="ingress">Gjett gruppenes utfall, velg treerlagene, og til slutt: Velg Din Verdensmester.</p>
+                <div class="namn-felt-wrapper">
+                    <input type="text" id="navnInput" placeholder="Skriv inn navnet ditt..." autocomplete="off">
+                    <button class="btn-hoved" onclick="startTipping()">La oss tippe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="side" id="side-2">
+        <div class="side-innhold">
+            <div class="side-topp">
+                <button class="btn-tilbake" onclick="byttSide(1)">Tilbake</button>
+                <p class="steg-tekst" id="steg-2-tekst">Steg 1 av 7</p>
+            </div>
+            <h2>Gruppespillet</h2>
+            <p class="side-ingress">Flytt lagene med pilene — topp 2 i hver gruppe går videre.</p>
+            <div id="grupper-grid"></div>
+            <div class="side-botn">
+                <button class="btn-hoved" onclick="gaaTilTreere()">Neste: Beste treere</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="side" id="side-3">
+        <div class="side-innhold">
+            <div class="side-topp">
+                <button class="btn-tilbake" onclick="byttSide(2)">Tilbake</button>
+                <p class="steg-tekst">Steg 2 av 7</p>
+            </div>
+            <h2>Beste treere</h2>
+            <p class="side-ingress">Velg <strong>8 grupper</strong> du tror får de beste tredjeplasserte lagene som går videre.</p>
+            <div id="treer-grid"></div>
+            <p class="treer-teller" id="treer-teller">0 av 8 valgt</p>
+            <div class="side-botn">
+                <button class="btn-hoved" onclick="gaaTil16dels()">Neste: 16-delsfinaler</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="side" id="side-4">
+        <div class="side-innhold">
+            <div class="side-topp">
+                <button class="btn-tilbake" onclick="byttSide(3)">Tilbake</button>
+                <p class="steg-tekst">Steg 3 av 7</p>
+            </div>
+            <h2>16-delsfinaler</h2>
+            <p class="side-ingress">Klikk på laget du tror vinner og går videre.</p>
+            <div class="campaign-grid kamp-grid" id="r32-grid"></div>
+            <div class="side-botn">
+                <button class="btn-hoved" onclick="gaaTil8dels()">Neste: Åttedelsfinaler</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="side" id="side-5">
+        <div class="side-innhold">
+            <div class="side-topp">
+                <button class="btn-tilbake" onclick="byttSide(4)">Tilbake</button>
+                <p class="steg-tekst">Steg 4 av 7</p>
+            </div>
+            <h2>Åttedelsfinaler</h2>
+            <p class="side-ingress">Klikk på laget du tror vinner og går videre til kvartfinalene.</p>
+            <div class="campaign-grid kamp-grid" id="r16-grid"></div>
+            <div class="side-botn">
+                <button class="btn-hoved" onclick="gaaTilKvart()">Neste: Kvartfinaler</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="side" id="side-6">
+        <div class="side-innhold">
+            <div class="side-topp">
+                <button class="btn-tilbake" onclick="byttSide(5)">Tilbake</button>
+                <p class="steg-tekst">Steg 5 av 7</p>
+            </div>
+            <h2>Kvartfinaler</h2>
+            <p class="side-ingress">Klikk på lagene du tror take seg videre til semifinalene.</p>
+            <div class="campaign-grid kamp-grid" id="qf-grid"></div>
+            <div class="side-botn">
+                <button class="btn-hoved" onclick="gaaTilSemi()">Neste: Semifinaler</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="side" id="side-7">
+        <div class="side-innhold">
+            <div class="side-topp">
+                <button class="btn-tilbake" onclick="byttSide(6)">Tilbake</button>
+                <p class="steg-tekst">Steg 6 av 7</p>
+            </div>
+            <h2>Semifinaler</h2>
+            <p class="side-ingress">Hvem kan klarer det? Hvem kommer til finalen?</p>
+            <div class="campaign-grid kamp-grid" id="sf-grid"></div>
+            <div class="side-botn">
+                <button class="btn-hoved" onclick="gaaTilFinale()">Neste: Finale</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="side" id="side-8">
+        <div class="side-innhold">
+            <div class="side-topp">
+                <button class="btn-tilbake" onclick="byttSide(7)">Tilbake</button>
+                <p class="steg-tekst">Steg 7 av 7</p>
+            </div>
+            <div class="finale-header">
+                <h2>Finale</h2>
+                <p class="side-ingress">Ditt valg</p>
+            </div>
+            <div class="campaign-grid kamp-grid finale-kamp-grid" id="finale-grid"></div>
+            <div class="vinner-display" id="vinner-display" style="display:none;">
+                <p class="vinner-label">Din verdensmester</p>
+                <p class="vinner-navn" id="vinner-navn-tekst"></p>
+            </div>
+            <div class="side-botn">
+                <button class="btn-send" onclick="sendEpost()">Send inn tipsene mine</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // =============================================
+        // DATA
+        // =============================================
+        const flaggFarger = {
+            "Mexico": "#006847", "Sør-Afrika": "#007a4d", "Sør-Korea": "#cd2e3a",
+            "Tsjekkia": "#11457e", "Canada": "#ff0000", "Bosnia-H.": "#002395",
+            "Qatar": "#8a1538", "Sveits": "#d52b1e", "Brasil": "#009739",
+            "Marokko": "#c1272d", "Haiti": "#00209f", "Skottland": "#0065bf",
+            "USA": "#002868", "Paraguay": "#d52b1e", "Australia": "#00235d",
+            "Tyrkia": "#e30a17", "Tyskland": "#222222", "Curaçao": "#002b7f",
+            "Elfenbenskysten": "#ff8800", "Ecuador": "#ffdd00", "Nederland": "#ae1c28",
+            "Japan": "#bc002d", "Sverige": "#006aa7", "Tunisia": "#e70013",
+            "Belgia": "#2d2926", "Egypt": "#c09307", "Iran": "#239f40",
+            "New Zealand": "#00247d", "Spania": "#c60b1e", "Kapp Verde": "#003893",
+            "Saudi-Arabia": "#006c35", "Uruguay": "#0081c8", "Frankrike": "#002395",
+            "Senegal": "#00853f", "Irak": "#007a3d", "Norge": "#ba0c2f",
+            "Argentina": "#75aadb", "Algerie": "#006633", "Østerrike": "#ef3340",
+            "Jordan": "#ce1126", "Portugal": "#ff0000", "DR Kongo": "#007fff",
+            "Usbekistan": "#0099b5", "Colombia": "#fcd116", "England": "#012169",
+            "Kroatia": "#ff0000", "Ghana": "#e21822", "Panama": "#da121a",
+            "Beste treer": "#444455"
+        };
+
+        const vmGrupper = {
+            A: [{n:"Mexico",f:"🇲🇽"},{n:"Sør-Afrika",f:"🇿🇦"},{n:"Sør-Korea",f:"🇰🇷"},{n:"Tsjekkia",f:"🇨🇿"}],
+            B: [{n:"Canada",f:"🇨🇦"},{n:"Bosnia-H.",f:"🇧🇦"},{n:"Qatar",f:"🇶🇦"},{n:"Sveits",f:"🇨🇭"}],
+            C: [{n:"Brasil",f:"🇧🇷"},{n:"Marokko",f:"🇲🇦"},{n:"Haiti",f:"🇭🇹"},{n:"Skottland",f:"🏴󠁧󠁢󠁳󠁣󠁴󠁿"}],
+            D: [{n:"USA",f:"🇺🇸"},{n:"Paraguay",f:"🇵🇾"},{n:"Australia",f:"🇦🇺"},{n:"Tyrkia",f:"🇹🇷"}],
+            E: [{n:"Tyskland",f:"🇩🇪"},{n:"Curaçao",f:"🇨🇼"},{n:"Elfenbenskysten",f:"🇨🇮"},{n:"Ecuador",f:"🇪🇨"}],
+            F: [{n:"Nederland",f:"🇳🇱"},{n:"Japan",f:"🇯🇵"},{n:"Sverige",f:"🇸🇪"},{n:"Tunisia",f:"🇹🇳"}],
+            G: [{n:"Belgia",f:"🇧🇪"},{n:"Egypt",f:"🇪🇬"},{n:"Iran",f:"🇮🇷"},{n:"New Zealand",f:"🇳🇿"}],
+            H: [{n:"Spania",f:"🇪🇸"},{n:"Kapp Verde",f:"🇨🇻"},{n:"Saudi-Arabia",f:"🇸🇦"},{n:"Uruguay",f:"🇺🇾"}],
+            I: [{n:"Frankrike",f:"🇫🇷"},{n:"Senegal",f:"🇸🇳"},{n:"Irak",f:"🇮🇶"},{n:"Norge",f:"🇳🇴"}],
+            J: [{n:"Argentina",f:"🇦🇷"},{n:"Algerie",f:"🇩🇿"},{n:"Østerrike",f:"🇦🇹"},{n:"Jordan",f:"🇯🇴"}],
+            K: [{n:"Portugal",f:"🇵🇹"},{n:"DR Kongo",f:"🇨🇩"},{n:"Usbekistan",f:"🇺🇿"},{n:"Colombia",f:"🇨🇴"}],
+            L: [{n:"England",f:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},{n:"Kroatia",f:"🇭🇷"},{n:"Ghana",f:"🇬🇭"},{n:"Panama",f:"🇵🇦"}]
+        };
+
+        // =============================================
+        // TILSTAND
+        // =============================================
+        let aktivSide = 1;
+        let vinnereR32 = {}, vinnereR16 = {}, vinnereQF = {}, vinnereSF = {};
+        let vinnerFinale = null;
+        let valgteTreerGrupper = [];
+        let lagR32 = [];
+
+        // =============================================
+        // NAVIGASJON
+        // =============================================
+        function byttSide(nr) {
+            document.querySelectorAll('.side').forEach(s => s.classList.remove('aktiv'));
+            
+            if (nr === 1) {
+                document.getElementById('side-1').style.display = 'flex';
+            } else {
+                document.getElementById('side-1').style.display = 'none';
+            }
+
+            document.getElementById(`side-${nr}`).classList.add('aktiv');
+            aktivSide = nr;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startTipping() {
+            const navn = document.getElementById('navnInput').value.trim();
+            if (!navn) {
+                document.getElementById('navnInput').focus();
+                document.getElementById('navnInput').classList.add('feil');
+                setTimeout(() => document.getElementById('navnInput').classList.remove('feil'), 600);
+                return;
+            }
+            byttSide(2);
+        }
+
+        function gaaTilTreere() {
+            oppdaterTreerVisning();
+            byttSide(3);
+        }
+
+        function gaaTil16dels() {
+            genererSluttspillData();
+            oppdaterR32();
+            byttSide(4);
+        }
+
+        function gaaTil8dels() {
+            oppdaterR16();
+            byttSide(5);
+        }
+
+        function gaaTilKvart() {
+            oppdaterQF();
+            byttSide(6);
+        }
+
+        function gaaTilSemi() {
+            oppdaterSF();
+            byttSide(7);
+        }
+
+        function gaaTilFinale() {
+            oppdaterFinale();
+            byttSide(8);
+        }
+
+        // =============================================
+        // BYGG GRUPPENE
+        // =============================================
+        (function byggGrupper() {
+            const grid = document.getElementById('grupper-grid');
+            for (let g in vmGrupper) {
+                const boks = document.createElement('div');
+                boks.className = 'gruppe-boks';
+                boks.innerHTML = `<h3 class="gruppe-tittel">Gruppe ${g}</h3><div id="g-${g}" class="lag-liste"></div>`;
+                grid.appendChild(boks);
+
+                const liste = document.getElementById(`g-${g}`);
+                vmGrupper[g].forEach(t => {
+                    const rad = document.createElement('div');
+                    rad.className = 'lag-rad';
+                    rad.setAttribute('data-name', t.n);
+                    rad.setAttribute('data-flag', t.f);
+                    rad.innerHTML = `
+                        <span class="lag-navn-tekst">${t.f} <span>${t.n}</span></span>
+                        <div class="pil-gruppe">
+                            <button class="piltast" onclick="byttPlass(this, true)" aria-label="Flytt opp">▲</button>
+                            <button class="piltast" onclick="byttPlass(this, false)" aria-label="Flytt ned">▼</button>
+                        </div>`;
+                    liste.appendChild(rad);
+                });
+            }
+        })();
+
+        function byttPlass(knapp, opp) {
+            const rad = knapp.closest('.lag-rad');
+            if (opp && rad.previousElementSibling) rad.parentNode.insertBefore(rad, rad.previousElementSibling);
+            if (!opp && rad.nextElementSibling) rad.parentNode.insertBefore(rad.nextElementSibling, rad);
+        }
+
+        // =============================================
+        // BYGG & OPPDATER TREERE
+        // =============================================
+        (function initialiserTreerGrid() {
+            const grid = document.getElementById('treer-grid');
+            for (let g in vmGrupper) {
+                const boks = document.createElement('div');
+                boks.className = 'treer-boks';
+                boks.setAttribute('data-gruppe', g);
+                boks.id = `treer-boks-${g}`;
+                boks.addEventListener('click', () => velgTreer(boks, g));
+                grid.appendChild(boks);
+            }
+        })();
+
+        function oppdaterTreerVisning() {
+            for (let g in vmGrupper) {
+                const rader = document.querySelectorAll(`#g-${g} .lag-rad`);
+                const flagg = rader[2].dataset.flag;
+                const navn = rader[2].dataset.name;
+                const boks = document.getElementById(`treer-boks-${g}`);
+                boks.innerHTML = `<span class="treer-flagg-mini">${flagg}</span><br><strong>${navn}</strong><br><span style="font-size:0.75rem; opacity:0.6;">Gruppe ${g}</span>`;
+            }
+        }
+
+        function velgTreer(el, gruppe) {
+            if (el.classList.contains('valgt')) {
+                el.classList.remove('valgt');
+                valgteTreerGrupper = valgteTreerGrupper.filter(g => g !== gruppe);
+            } else {
+                if (valgteTreerGrupper.length >= 8) {
+                    el.classList.add('shake');
+                    setTimeout(() => el.classList.remove('shake'), 400);
+                    return;
+                }
+                el.classList.add('valgt');
+                valgteTreerGrupper.push(gruppe);
+            }
+            document.getElementById('treer-teller').textContent = `${valgteTreerGrupper.length} av 8 valgt`;
+        }
+
+        // =============================================
+        // SLUTTSPILL-DATA
+        // =============================================
+        function hentLagFraGruppe(g) {
+            const rader = document.querySelectorAll(`#g-${g} .lag-rad`);
+            return {
+                nr1: { n: rader[0].dataset.name, f: rader[0].dataset.flag },
+                nr2: { n: rader[1].dataset.name, f: rader[1].dataset.flag },
+                nr3: { n: rader[2].dataset.name, f: rader[2].dataset.flag }
+            };
+        }
+
+        function genererSluttspillData() {
+            const lag = {};
+            for (let g in vmGrupper) lag[g] = hentLagFraGruppe(g);
+
+            let aktiveTreerValg = [...valgteTreerGrupper];
+            const alleBokstaver = ['A','B','C','D','E','F','G','H','I','J','K','L'];
+            
+            for (let i = 0; i < alleBokstaver.length; i++) {
+                if (aktiveTreerValg.length >= 8) break;
+                let b = alleBokstaver[i];
+                if (!aktiveTreerValg.includes(b)) {
+                    aktiveTreerValg.push(b);
+                }
+            }
+
+            const treerLag = aktiveTreerValg.map(g => lag[g].nr3);
+
+            lagR32 = [
+                [lag['A'].nr1, treerLag[0]],  [lag['B'].nr2, lag['C'].nr2],
+                [lag['C'].nr1, treerLag[1]],  [lag['D'].nr1, lag['E'].nr2],
+                [lag['E'].nr1, treerLag[2]],  [lag['F'].nr2, lag['G'].nr2],
+                [lag['G'].nr1, treerLag[3]],  [lag['H'].nr1, lag['I'].nr2],
+                [lag['I'].nr1, treerLag[4]],  [lag['J'].nr2, lag['K'].nr2],
+                [lag['J'].nr1, treerLag[5]],  [lag['K'].nr1, lag['L'].nr2],
+                [lag['L'].nr1, treerLag[6]],  [lag['A'].nr2, lag['D'].nr2],
+                [lag['B'].nr1, treerLag[7]],  [lag['H'].nr2, lag['F'].nr2]
+            ];
+        }
+
+        // =============================================
+        // KAMPBOKS-RENDERING
+        // =============================================
+        function lagKamp(runde, idx, lag1, lag2) {
+            const c1 = flaggFarger[lag1.n] || "#334";
+            const c2 = flaggFarger[lag2.n] || "#334";
+            return `
+                <div class="kamp-boks" id="boks-${runde}-${idx}" style="--c1:${c1}; --c2:${c2};">
+                    <div class="kamp-bakgrunn" aria-hidden="true"></div>
+                    <button class="kamp-lag venstre" id="${runde}-${idx}-1"
+                        onclick="velgVinner('${runde}',${idx},1,'${lag1.f}','${escNavn(lag1.n)}')">
+                        <span class="kamp-flagg">${lag1.f}</span>
+                        <span class="kamp-navn">${lag1.n}</span>
+                    </button>
+                    <div class="kamp-vs">VS</div>
+                    <button class="kamp-lag hoyre" id="${runde}-${idx}-2"
+                        onclick="velgVinner('${runde}',${idx},2,'${lag2.f}','${escNavn(lag2.n)}')">
+                        <span class="kamp-flagg">${lag2.f}</span>
+                        <span class="kamp-navn">${lag2.n}</span>
+                    </button>
+                </div>`;
+        }
+
+        function escNavn(s) { return s.replace(/'/g, "\\'"); }
+
+        function velgVinner(runde, idx, lagNr, flagg, navn) {
+            const btn1 = document.getElementById(`${runde}-${idx}-1`);
+            const btn2 = document.getElementById(`${runde}-${idx}-2`);
+            if (!btn1 || !btn2) return;
+            
+            btn1.classList.remove('vinner'); btn2.classList.remove('vinner');
+            btn1.classList.remove('tapt');   btn2.classList.remove('tapt');
+            
+            document.getElementById(`${runde}-${idx}-${lagNr}`).classList.add('vinner');
+            document.getElementById(`${runde}-${idx}-${lagNr === 1 ? 2 : 1}`).classList.add('tapt');
+
+            const data = { n: navn, f: flagg };
+            
+            if (runde === 'r32') { 
+                vinnereR32[idx] = data; 
+                delete vinnereR16[Math.floor(idx/2)];
+                delete vinnereQF[Math.floor(idx/4)];
+                delete vinnereSF[Math.floor(idx/8)];
+                vinnerFinale = null;
+            }
+            if (runde === 'r16') { 
+                vinnereR16[idx] = data; 
+                delete vinnereQF[Math.floor(idx/2)];
+                delete vinnereSF[Math.floor(idx/4)];
+                vinnerFinale = null;
+            }
+            if (runde === 'qf')  { 
+                vinnereQF[idx] = data; 
+                delete vinnereSF[Math.floor(idx/2)];
+                vinnerFinale = null;
+            }
+            if (runde === 'sf')  { 
+                vinnereSF[idx] = data; 
+                vinnerFinale = null;
+            }
+            if (runde === 'finale') {
+                vinnerFinale = data;
+                document.getElementById('vinner-display').style.display = 'block';
+                document.getElementById('vinner-navn-tekst').textContent = `${flagg} ${navn}`;
+            } else {
+                document.getElementById('vinner-display').style.display = 'none';
+            }
+        }
+
+        function oppdaterR32() {
+            document.getElementById('r32-grid').innerHTML =
+                lagR32.map((m, i) => lagKamp('r32', i, m[0], m[1])).join('');
+        }
+
+        function oppdaterR16() {
+            let html = '';
+            for (let i = 0; i < 8; i++) {
+                const l1 = vinnereR32[i*2]   || { n: `Vinner kamp ${i*2+1}`, f: "🏳️" };
+                const l2 = vinnereR32[i*2+1] || { n: `Vinner kamp ${i*2+2}`, f: "🏳️" };
+                html += lagKamp('r16', i, l1, l2);
+            }
+            document.getElementById('r16-grid').innerHTML = html;
+        }
+
+        function oppdaterQF() {
+            let html = '';
+            for (let i = 0; i < 4; i++) {
+                const l1 = vinnereR16[i*2]   || { n: `Vinner 8.-del ${i*2+1}`, f: "🏳️" };
+                const l2 = vinnereR16[i*2+1] || { n: `Vinner 8.-del ${i*2+2}`, f: "🏳️" };
+                html += lagKamp('qf', i, l1, l2);
+            }
+            document.getElementById('qf-grid').innerHTML = html;
+        }
+
+        function oppdaterSF() {
+            let html = '';
+            for (let i = 0; i < 2; i++) {
+                const l1 = vinnereQF[i*2]   || { n: `Vinner kvart ${i*2+1}`, f: "🏳️" };
+                const l2 = vinnereQF[i*2+1] || { n: `Vinner kvart ${i*2+2}`, f: "🏳️" };
+                html += lagKamp('sf', i, l1, l2);
+            }
+            document.getElementById('sf-grid').innerHTML = html;
+        }
+
+        function oppdaterFinale() {
+            const l1 = vinnereSF[0] || { n: "Semifinalist 1", f: "🏳️" };
+            const l2 = vinnereSF[1] || { n: "Semifinalist 2", f: "🏳️" };
+            document.getElementById('finale-grid').innerHTML = lagKamp('finale', 0, l1, l2);
+        }
+
+        // =============================================
+        // SEND E-POST
+        // =============================================
+        function sendEpost() {
+            const navn = document.getElementById('navnInput').value;
+            const mottaker = "embrikf@icloud.com";
+
+            let gruppelinjer = '';
+            for (let g in vmGrupper) {
+                const rader = document.querySelectorAll(`#g-${g} .lag-rad`);
+                gruppelinjer += `Gr.${g}: 1. ${rader[0].dataset.flag}${rader[0].dataset.name}  2. ${rader[1].dataset.flag}${rader[1].dataset.name}\n`;
+            }
+
+            let aktiveTreerValg = [...valgteTreerGrupper];
+            const alleBokstaver = ['A','B','C','D','E','F','G','H','I','J','K','L'];
+            for (let i = 0; i < alleBokstaver.length; i++) {
+                if (aktiveTreerValg.length >= 8) break;
+                if (!aktiveTreerValg.includes(alleBokstaver[i])) aktiveTreerValg.push(alleBokstaver[i]);
+            }
+
+            const treere = aktiveTreerValg.map(g => {
+                const rader = document.querySelectorAll(`#g-${g} .lag-rad`);
+                return `${rader[2].dataset.flag} ${rader[2].dataset.name} (Gr.${g})`;
+            }).join(', ');
+
+            const sf = [0,1].map(i => vinnereSF[i] ? `${vinnereSF[i].f} ${vinnereSF[i].n}` : 'Ikke valgt').join(' vs ');
+            const vinner = vinnerFinale ? `${vinnerFinale.f} ${vinnerFinale.n}` : 'Ikke valgt';
+
+            const emne = encodeURIComponent(`VM 2026-tips fra ${navn}`);
+            const kropp = encodeURIComponent(
+`.   VM 2026-TIPS: ${navn.toUpperCase()} 
+
+    GRUPPESPILL    
+${gruppelinjer}
+    BESTE TREERE    
+${treere}
+
+    FINALE     
+${sf}
+
+MIN VERDENSMESTER: ${vinner}
+`);
+            window.location.href = `mailto:${mottaker}?subject=${emne}&body=${kropp}`;
+        }
+    </script>
+</body>
+</html>
